@@ -16,6 +16,8 @@ import { ContactPage } from './components/ContactPage';
 import { TyreResultsPage } from './components/TyreResultsPage';
 import { VehicleFindPage } from './components/VehicleFindPage';
 import { TyreCheckoutPage } from './components/TyreCheckoutPage';
+import { Snowfall } from './components/Snowfall';
+import { useChristmasSeason } from './hooks/useChristmasSeason';
 
 function HomePage() {
   return (
@@ -28,9 +30,11 @@ function HomePage() {
 }
 
 export function App() {
+  const christmas = useChristmasSeason();
   return (
     <BrowserRouter>
       <div className="min-h-screen w-full bg-white text-[#111827]">
+        {christmas && <Snowfall />}
         <Header />
         <Routes>
           <Route path="/" element={<HomePage />} />
