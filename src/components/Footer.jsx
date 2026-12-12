@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { SantaHat } from './SantaHat';
 import {
   ArrowUpIcon,
   Building2Icon,
@@ -233,8 +234,9 @@ export function Footer() {
             className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
 
             <div>
-              <a href="#top" className="inline-flex items-center">
+              <a href="#top" className="relative inline-flex items-center">
                 <img src="/logo.png" alt="Nutyre" className="h-20 w-auto object-contain" />
+                <SantaHat />
               </a>
               <h3 className="mt-8 font-extrabold text-brand-yellow">Download App</h3>
               <div className="mt-4 flex flex-col gap-3">

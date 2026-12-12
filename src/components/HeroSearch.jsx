@@ -5,15 +5,19 @@ import {
   ArrowRightIcon,
   CameraIcon,
   ShieldCheckIcon,
+  SnowflakeIcon,
   StarIcon,
   WrenchIcon } from
 'lucide-react';
 import { RegistrationSearchForm } from './tyres/RegistrationSearchForm';
 import { TyreSizeSearchForm } from './tyres/TyreSizeSearchForm';
 import { TyreScanner } from './scan/TyreScanner';
+import { ChristmasOverlay } from './ChristmasOverlay';
+import { useChristmasSeason } from '../hooks/useChristmasSeason';
 
 export function HeroSearch() {
   const [tab, setTab] = useState('registration');
+  const christmas = useChristmasSeason();
 
   return (
     <section id="top" className="relative overflow-hidden bg-brand-black">
@@ -27,6 +31,7 @@ export function HeroSearch() {
         playsInline
         aria-hidden="true" />
       <div className="absolute inset-0 bg-brand-black/60" aria-hidden="true" />
+      {christmas && <ChristmasOverlay />}
 
       <div className="relative mx-auto grid min-h-[720px] max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
         <motion.div
@@ -36,8 +41,19 @@ export function HeroSearch() {
           transition={{ duration: 0.6 }}>
 
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-brand-amber" />{' '}
-            Hertfordshire's tyre experts
+            {christmas ?
+            <>
+                <SnowflakeIcon size={14} className="text-brand-yellow" aria-hidden="true" />
+                <span>Christmas at NUTYRE</span>
+                <span className="hidden text-brand-light-gold sm:inline" aria-hidden="true">·</span>
+                <span className="hidden sm:inline">Hertfordshire's tyre experts</span>
+              </> :
+
+            <>
+                <span className="h-2 w-2 rounded-full bg-brand-amber" />{' '}
+                Hertfordshire's tyre experts
+              </>
+            }
           </div>
           <h1 className="max-w-xl font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-white sm:text-6xl xl:text-7xl capitalize">
             Find the right tyres

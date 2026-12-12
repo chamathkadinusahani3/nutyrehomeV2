@@ -7,6 +7,7 @@ import {
   UserRoundIcon,
   XIcon } from
 'lucide-react';
+import { SantaHat } from './SantaHat';
 const links = [
 { label: 'Home', to: '/' },
 { label: 'Tyres', to: '/#featured-tyres' },
@@ -56,10 +57,11 @@ export function Header() {
 
           <a
             href="/"
-            className="flex items-center"
+            className="relative flex items-center"
             aria-label="Nutyre home">
 
             <img src="/logo.png" alt="Nutyre" className="h-16 w-auto object-contain" />
+            <SantaHat />
           </a>
 
           <div className="hidden items-center gap-5 lg:flex">
