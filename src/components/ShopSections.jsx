@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Footer } from './Footer';
 import { AppSection } from './AppSection';
+import { TyreCategoryModal } from './TyreCategoryModal';
+import { tyreCategories as categories } from '../data/tyreCategories';
 import {
   ArrowRightIcon,
   BatteryChargingIcon,
@@ -135,38 +137,6 @@ const offers = [
   icon: '∞'
 }];
 
-const categories = [
-{
-  title: 'Budget tyres',
-  from: '',
-  image: '/Budgettyres.png',
-  color: 'bg-brand-cream'
-},
-{
-  title: 'Premium tyres',
-  from: '',
-  image: '/Premiumtyres.png',
-  color: 'bg-brand-black text-white'
-},
-{
-  title: 'EV tyres',
-  from: '',
-  image: '/EVtyres.png',
-  color: 'bg-gray-100'
-},
-{
-  title: 'SUV tyres',
-  from: '',
-  image: '/SUVtyres.png',
-  color: 'bg-brand-lemon/30'
-},
-{
-  title: 'Run flat tyres',
-  from: '',
-  image: '/runflat.png',
-  color: 'bg-gray-100'
-}];
-
 const products = [
 {
   brand: 'MICHELIN',
@@ -197,6 +167,8 @@ export function ShopSections() {
   const [saved, setSaved] = useState([]);
   const [compared, setCompared] = useState([]);
   const [basket, setBasket] = useState([]);
+  const [openCategory, setOpenCategory] = useState(null);
+  const closeCategory = useCallback(() => setOpenCategory(null), []);
   const toggle = (
   name,
   state,
@@ -305,20 +277,18 @@ export function ShopSections() {
               <h3 className="text-2xl font-bold tracking-tight text-neutral-900 capitalize">
                 {category.title}
               </h3>
-              {category.from &&
-              <p className="mt-1 text-sm font-medium text-neutral-500">
-                  {category.from}
-                </p>
-              }
             </div>
 
-            <a
-              href="#find-tyres"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-neutral-950 transition-colors duration-200 group-hover:text-amber-700"
+            <button
+              type="button"
+              onClick={() => setOpenCategory(category)}
+              aria-label={`Explore ${category.title.toLowerCase()}`}
+              aria-haspopup="dialog"
+              className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-bold text-neutral-950 transition-colors duration-200 group-hover:text-amber-700"
             >
               <span>Explore</span>
               <ArrowRightIcon size={14} className="transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2.5} />
-            </a>
+            </button>
           </div>
         </motion.article>
       ))}
@@ -342,6 +312,8 @@ export function ShopSections() {
       </div>
     )}
   </div>
+
+  <TyreCategoryModal category={openCategory} onClose={closeCategory} />
 </section>
 
       <section id="services" className="relative overflow-hidden py-24 bg-gradient-to-br from-amber-100/50 via-yellow-100 to-white">
